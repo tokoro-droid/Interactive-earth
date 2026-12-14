@@ -109,3 +109,26 @@ Interactive Earth is a completed, independently developed computer vision projec
 The application implements real-time hand tracking and gesture-based interaction, allowing users to create, resize and rotate a textured Earth globe using a webcam.
 
 The project was manually tested during development. The repository contains the completed implementation. No automated test suite is included.
+
+## Asset Credits
+
+### Earth Texture
+
+Earth texture sourced from NASA Goddard Space Flight Center Scientific Visualization Studio.
+
+- Source: Equirectangular Projected Earth for "LARGEST"
+- NASA SVS ID: 3615
+- [Original NASA source](https://svs.gsfc.nasa.gov/3615/)
+
+Blue Marble Next Generation data courtesy of Reto Stockli (NASA/GSFC) and NASA's Earth Observatory.
+
+### Hand Landmark Model
+
+The hand detection model (`models/hand_landmarker.task`) is provided by Google MediaPipe.
+
+- Model: MediaPipe Hand Landmarker
+- License: Apache License 2.0
+- [Official documentation](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)
+- [Model license information](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Hand%20Tracking%20%28Lite_Full%29%20with%20Fairness%20Oct%202021.pdf)
+
+This is an independently developed project and is not affiliated with or endorsed by NASA or Google.
