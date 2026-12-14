@@ -45,15 +45,13 @@ The close-together two-hand gesture is checked before the zoom gesture, allowing
 - MediaPipe Tasks for hand landmark detection
 - NumPy for sphere geometry, texture sampling and lighting
 
-PyTorch is not used by the current application source and was not present in the supplied environment metadata.
-
 ## Prerequisites and dependency notes
 
 - A desktop computer with a working webcam and camera permission.
 - A Python environment with compatible versions of OpenCV, MediaPipe and NumPy.
 - The included Earth texture and MediaPipe hand-landmarker model.
 
-The supplied Windows virtual environment records Python `3.12.10` and the following package versions:
+Th used Windows virtual environment used Python `3.12.10` and the following package versions:
 
 | Package | Version recorded in the supplied environment |
 |---|---:|
@@ -62,11 +60,7 @@ The supplied Windows virtual environment records Python `3.12.10` and the follow
 | opencv-python | `5.1.0.95` |
 | opencv-contrib-python | `5.1.0.95` |
 
-Both OpenCV distributions were present in the supplied environment. They provide the same `cv2` namespace; the inspected application uses standard OpenCV APIs and does not call contrib-specific APIs. A clean environment should use one OpenCV distribution rather than installing both.
-
-These versions describe the archived local environment. They are not a verified cross-platform dependency specification. The supplied project does not include a `requirements.txt` file, and a clean installation has not been validated from this repository snapshot. The machine-specific `.venv` is intentionally excluded from the repository.
-
-## Running the application
+## Running the application 
 
 Run the main application from the repository root so that the relative paths to `earth.jpg` and `models/hand_landmarker.task` resolve correctly.
 
@@ -103,21 +97,15 @@ interactive-earth/
 ## Known limitations
 
 - Pinch and creation thresholds are fixed and may behave differently across cameras, resolutions, lighting conditions and users.
-- Creation and zoom both use two-hand pinches. The close-hands creation condition takes priority over zoom.
-- The creation radius is not clamped, while the zoom radius is limited to 20–250 pixels.
+- Creation and zoom both use two-hand pinches. The close-hands creation condition takes priority over zoom.(as of now this is intended)
+- The creation radius is not clamped, while the zoom radius is limited to 20–250 pixels. (for creation, the pinch is at the edge so the max size is the window its in as the hands disappear) 
 - Rotation uses horizontal hand movement only.
 - The inertia model has no explicit friction or decay, so the globe can continue spinning without gradually slowing.
-- The renderer rebuilds full-frame coordinate arrays and uses direct integer texture sampling rather than interpolation.
-- Texture loading is not explicitly checked for failure.
-- Camera cleanup is not protected by a `try/finally` block if an unexpected exception occurs.
-- No automated test suite or portable dependency manifest is included.
 
 ## Project status
 
-The supplied source represents a completed interactive prototype with globe creation, resizing, rotation and post-release spinning. It is not presented as a production-ready application. Manual webcam testing was documented during development; no automated regression tests are supplied.
+Interactive Earth is a completed, independently developed computer vision project built with Python, OpenCV and MediaPipe.
 
-No project version number was provided in the supplied files.
+The application implements real-time hand tracking and gesture-based interaction, allowing users to create, resize and rotate a textured Earth globe using a webcam.
 
-## License and asset provenance
-
-No project license file was supplied, so no license has been added. The archive does not document the redistribution terms or provenance of `earth.jpg` or `models/hand_landmarker.task`. Verify the applicable rights and attribution requirements before public redistribution.
+The project was manually tested during development. The repository contains the completed implementation. No automated test suite is included.
