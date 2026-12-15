@@ -193,7 +193,7 @@ with HandLandmarker.create_from_options(options) as landmarker:
 
         ### FREE ROTATION
         if object_visible and not grabbing and not creating and not resizing:
-            rotation += dt * angular_velocity
+            rotation += 3*(dt * angular_velocity)
         if object_visible:
             #cv2.circle(frame, (Cx, Cy), radius, (255, 0, 0), 2)
             frame = render_earth(frame, Cx, Cy, radius, rotation)
