@@ -51,6 +51,149 @@ The close-together two-hand gesture is checked before the zoom gesture, allowing
 4. **Globe rendering:** `earth_rendering.py` maps the Earth texture onto a projected sphere and applies simple directional diffuse shading.
 5. **Display:** The rendered globe and runtime metrics are drawn over the webcam frame.
 
+## Mathematical Foundations
+
+Interactive Earth combines 2D geometry, proportional scaling, angular motion, spherical coordinate transformations and vector-based lighting to create a gesture-controlled globe.
+
+### 1. Hand Geometry and Pinch Detection
+
+Euclidean distance measures the separation between two landmarks:
+
+$$
+d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+$$
+
+To make pinch detection independent of apparent hand size, the distance between the thumb tip and index fingertip is normalized against hand size (wrist to middle-finger base).
+
+$$
+\text{Pinch Ratio}=
+\frac{d_{\text{thumb,index}}}{d_{\text{wrist,base}}}
+$$
+
+A pinch is detected when the ratio is **≤ 0.4**.
+
+### 2. Globe Creation and Resizing
+
+The midpoint between two pinch positions determines the globe centre:
+
+$$
+C=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)
+$$
+
+During creation, the radius is calculated from the distance between both hands:
+
+$$
+r=\frac{d_{\text{hands}}}{2}
+$$
+
+For resizing, proportional scaling is applied using the initial and current hand separation:
+
+$$
+r_{\text{new}}=
+r_{\text{initial}}
+\frac{d_{\text{current}}}{d_{\text{initial}}}
+$$
+
+The resizing radius is constrained to 20–250 pixels. Creation and resizing are distinguished by gesture conditions, with creation taking priority.
+
+### 3. Rotation and Angular Inertia
+
+Horizontal hand movement is converted into angular displacement using the relationship between arc length and radius:
+
+$$
+\Delta\theta=-\frac{\Delta x}{r}
+$$
+
+Angular velocity is estimated using elapsed time:
+
+$$
+\omega_{\text{measured}}=
+-\frac{\Delta x}{r\Delta t}
+$$
+
+To reduce sudden changes, exponential smoothing combines the previous velocity with the latest measurement:
+
+$$
+\omega_{\text{new}}=
+0.8\omega_{\text{previous}}+
+0.2\omega_{\text{measured}}
+$$
+
+When the hand is released, the globe continues rotating using its stored angular velocity:
+
+$$
+\theta_{\text{new}}=
+\theta+\omega\Delta t
+$$
+
+The current implementation does not apply explicit friction or rotational damping, allowing the globe to continue spinning after release.
+
+### 4. Three-Dimensional Sphere Geometry
+
+The globe is represented mathematically as a sphere:
+
+$$
+x^2+y^2+z^2=r^2
+$$
+
+Solving for the depth of each visible surface pixel:
+
+$$
+z=\sqrt{r^2-x^2-y^2}
+$$
+
+This allows a spherical surface to be projected into the two-dimensional webcam image without using a 3D engine.
+
+Surface normals are calculated by dividing the coordinates by the sphere radius:
+
+$$
+\vec N=
+\left(\frac{x}{r},\frac{y}{r},\frac{z}{r}\right)
+$$
+
+### 5. Spherical Texture Mapping
+
+The surface normals are converted into latitude and longitude coordinates:
+
+$$
+\phi=\arcsin(-N_y)
+$$
+
+$$
+\lambda=\operatorname{atan2}(N_x,N_z)+\theta
+$$
+
+These angles are transformed into normalized texture coordinates, allowing the flat Earth image to be sampled at the corresponding position on the sphere.
+
+$$
+u=\left(\frac{\lambda+\pi}{2\pi}\right)\bmod 1
+$$
+
+$$
+v=1-\frac{\phi+\pi/2}{\pi}
+$$
+
+The resulting coordinates are mapped to the original texture's pixel dimensions.
+
+### 6. Directional Lighting
+
+To create depth and shading, each surface pixel is illuminated according to the angle between its surface normal and a fixed light direction:
+
+$$
+\vec L=(0.6,0,0.8)
+$$
+
+Lighting intensity is calculated using the dot product:
+
+$$
+I=\max(0,\vec N\cdot\vec L)
+$$
+
+The resulting intensity is multiplied by the sampled Earth texture colour, producing directional diffuse shading across the globe.
+
+---
+
+**Mathematical concepts demonstrated:** Euclidean geometry, coordinate transformations, proportional scaling, trigonometry, angular kinematics, exponential smoothing, spherical geometry, texture mapping and vector mathematics.
 ## Technology stack
 
 - Python
