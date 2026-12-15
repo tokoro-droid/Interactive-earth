@@ -10,10 +10,14 @@ The globe is rendered as a screen-space sphere using texture mapping and directi
 
 ## Demonstration
 
-Real-time demonstration of hand tracking, globe creation, resizing, rotation and angular inertia.
+Real-time hand tracking, globe creation, resizing and rotation.
 
+<details>
+<summary>Watch the 29-second demonstration</summary>
 
 https://github.com/user-attachments/assets/d5ea45f7-c80a-48ff-af50-71a9480d21a4
+
+</details>
 
 
 
