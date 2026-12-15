@@ -8,6 +8,15 @@ Interactive Earth is a Python computer-vision prototype that places a textured, 
 
 The globe is rendered as a screen-space sphere using texture mapping and directional lighting. The project does not use a 3D engine or a GPU shader pipeline.
 
+## Demonstration
+
+Real-time demonstration of hand tracking, globe creation, resizing, rotation and angular inertia.
+
+
+https://github.com/user-attachments/assets/d5ea45f7-c80a-48ff-af50-71a9480d21a4
+
+
+
 ## Features
 
 - Live webcam capture through OpenCV.
